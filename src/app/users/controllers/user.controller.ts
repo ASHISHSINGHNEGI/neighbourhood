@@ -5,7 +5,14 @@ export class UserController {
   async getUser(req: Request, res: Response) {
     try {
       const { id } = req.params;
-      const user = await userRepository.getUser(id);
+      let requestedId = id
+      if (id === 'me') {
+        if (!req.user) {
+          return res.status(401).json({ error: 'Unauthorized' });
+        }
+        requestedId = req.user?.userId
+      }
+      const user = await userRepository.getUser(requestedId);
 
       if (!user) {
         return res.status(404).json({ error: 'User not found' });
@@ -61,6 +68,19 @@ export class UserController {
       return res.status(200).json(users);
     } catch (error: any) {
       console.error('Error fetching users:', error);
+      return res.status(500).json({ error: error.message || 'Internal server error' });
+    }
+  }
+  async searchUsers(req: Request, res: Response) {
+    try {
+      const email = req.query.email as string;
+      if (!email) {
+        return res.status(400).json({ error: 'Email query parameter is required' });
+      }
+      const users = await userRepository.searchUsersByEmail(email);
+      return res.status(200).json(users);
+    } catch (error: any) {
+      console.error('Error searching users:', error);
       return res.status(500).json({ error: error.message || 'Internal server error' });
     }
   }

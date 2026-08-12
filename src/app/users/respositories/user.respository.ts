@@ -35,6 +35,26 @@ export class UserRepository {
     const users = await prisma.user.findMany();
     return users as unknown as IUser[];
   }
+  async searchUsersByEmail(email: string): Promise<IUser[]> {
+    //only send basic details
+
+    const users = await prisma.user.findMany({
+      where: {
+        email: {
+          contains: email,
+          mode: 'insensitive'
+        }
+      },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        photo_url: true,
+        location: true
+      }
+    });
+    return users as unknown as IUser[];
+  }
 }
 
 export const userRepository = new UserRepository();
