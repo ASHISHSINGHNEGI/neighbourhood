@@ -2,11 +2,23 @@ opencollection: 1.0.0
 
 info:
   name: neighbour
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhNjE5N2MwMS1kNzYxLTRhNTAtOGU4MC0yMmU2MWU0YWYyN2MiLCJpYXQiOjE3ODY1NjQ5NDYsImV4cCI6MTc4NzE2OTc0Nn0.L8kBou01Z4V2z2ksWH93VTcN63gzskHnObd4AHTAdNw
 bundled: false
-vars:
-  pre-request:
-    - name: baseUrl
-      value: "http://localhost:3000"
 extensions:
   bruno:
     ignore:

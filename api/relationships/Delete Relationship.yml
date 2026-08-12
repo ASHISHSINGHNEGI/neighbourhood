@@ -1,0 +1,15 @@
+info:
+  name: Delete Relationship
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/relationships/REPLACE_WITH_RELATIONSHIP_UUID"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

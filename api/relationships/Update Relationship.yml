@@ -1,0 +1,21 @@
+info:
+  name: Update Relationship
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/relationships/REPLACE_WITH_RELATIONSHIP_UUID"
+  body:
+    type: json
+    data: |-
+      {
+        "status": "ACCEPTED"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

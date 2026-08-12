@@ -15,6 +15,7 @@ datasource db {
 model User {
   id           String    @id @default(uuid()) @db.Uuid
   email        String    @unique
+  password     String
   name         String
   photo_url    String?
   dob          DateTime? @db.Date
@@ -24,5 +25,24 @@ model User {
   created_at   DateTime  @default(now()) @db.Timestamptz(6)
   updated_at   DateTime? @updatedAt @db.Timestamptz(6)
 
+  sent_requests     Relationship[] @relation("Requester")
+  received_requests Relationship[] @relation("Addressee")
+
   @@map("users")
+}
+
+model Relationship {
+  id           String   @id @default(uuid()) @db.Uuid
+  requester_id String   @db.Uuid
+  addressee_id String   @db.Uuid
+  type         String   // e.g., "FATHER-SON", "FRIEND", "MOTHER-SON"
+  status       String   @default("PENDING") // PENDING, ACCEPTED, REJECTED, BLOCKED
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime @updatedAt @db.Timestamptz(6)
+
+  requester    User     @relation("Requester", fields: [requester_id], references: [id], onDelete: Cascade)
+  addressee    User     @relation("Addressee", fields: [addressee_id], references: [id], onDelete: Cascade)
+
+  @@unique([requester_id, addressee_id, type])
+  @@map("relationships")
 }

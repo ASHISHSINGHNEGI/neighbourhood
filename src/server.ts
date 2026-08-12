@@ -5,7 +5,10 @@ import { route } from "./routes";
 const app = express()
 const port = process.env.PORT || 3000
 
-app.use(cors())
+app.use(cors({
+  origin: true, // This reflects the request origin
+  credentials: true,
+}))
 app.use(express.json());
 
 

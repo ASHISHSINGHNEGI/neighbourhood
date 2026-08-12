@@ -30,6 +30,11 @@ export class UserRepository {
       where: { id }
     });
   }
+
+  async getAllUsers(): Promise<IUser[]> {
+    const users = await prisma.user.findMany();
+    return users as unknown as IUser[];
+  }
 }
 
 export const userRepository = new UserRepository();

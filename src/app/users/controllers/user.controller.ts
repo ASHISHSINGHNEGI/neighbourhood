@@ -54,6 +54,16 @@ export class UserController {
       return res.status(500).json({ error: error.message || 'Internal server error' });
     }
   }
+
+  async getAllUsers(req: Request, res: Response) {
+    try {
+      const users = await userRepository.getAllUsers();
+      return res.status(200).json(users);
+    } catch (error: any) {
+      console.error('Error fetching users:', error);
+      return res.status(500).json({ error: error.message || 'Internal server error' });
+    }
+  }
 }
 
 export const userController = new UserController();

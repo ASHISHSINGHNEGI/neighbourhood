@@ -10,9 +10,9 @@ http:
     type: json
     data: |-
       {
-        "email": "ashishSinghNegi381@gmail.com",
-        "name": "ashish singhn negi",
-        "phone_number": "8707274186",
+        "email": "psnegi@gmail.com",
+        "name": "PS negi",
+        "phone_number": "9930448822",
         "bio": "Hi all",
         "location": "Bengalore"
       }

@@ -1,0 +1,23 @@
+info:
+  name: Create Relationship
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/relationships"
+  body:
+    type: json
+    data: |
+      {
+        "requester_id": "205f4053-6869-4251-b478-af074ae7dccc",
+        "addressee_id": "1a7cb11b-b11b-494a-b180-000202537709",
+        "type": "SON"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

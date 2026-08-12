@@ -1,27 +1,35 @@
-import Elysia from "elysia";
-import { supabaseAdmin } from "../db/supabase";
+import type { Request, Response, NextFunction } from "express";
+import jwt from "jsonwebtoken";
 
-export const authMiddleware = new Elysia().derive(
-  async ({ headers, error }) => {
-    console.log("authorizer is called with body");
-    console.log("headers: ", headers);
-    console.log("error : ", error);
-    const auth = headers["authorization"];
-    console.log("token key: ", auth);
+const JWT_SECRET = process.env.JWT_SECRET || "super-secret-default-key";
 
-    if (!auth?.startsWith("Bearer ")) {
-      return error(401, { error: "Missing or Invalid token" });
+declare global {
+  namespace Express {
+    interface Request {
+      user?: {
+        userId: string;
+      };
     }
+  }
+}
 
-    const token = auth.split(" ")[1];
-    const {
-      data: { user },
-      error: authError,
-    } = await supabaseAdmin.auth.getUser(token);
+export const authenticate = (req: Request, res: Response, next: NextFunction): void => {
+  const authHeader = req.headers.authorization;
+  const tokenFromHeader = authHeader?.startsWith("Bearer ") ? authHeader.substring(7) : null;
 
-    if (authError || !user) {
-      return error(401, { error: "Unauthorized" });
-    }
-    return { user, token };
-  },
-);
+  const token = tokenFromHeader || (req as any).cookies?.auth_token;
+
+  if (!token) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
+
+  try {
+    const payload = jwt.verify(token, JWT_SECRET) as { userId: string };
+    req.user = payload;
+    next();
+  } catch (error) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
+};
