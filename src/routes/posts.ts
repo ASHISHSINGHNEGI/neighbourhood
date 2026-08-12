@@ -1,6 +1,6 @@
 import Elysia from "elysia";
 import { authMiddleware } from "../middleware/auth";
-import { supabaseForUser } from "../lib/supabase";
+import { supabaseForUser } from "../db/supabase";
 
 export const postsRoutes = new Elysia({ prefix: "/posts" })
   .use(authMiddleware)

@@ -3,6 +3,10 @@ opencollection: 1.0.0
 info:
   name: neighbour
 bundled: false
+vars:
+  pre-request:
+    - name: baseUrl
+      value: "http://localhost:3000"
 extensions:
   bruno:
     ignore:

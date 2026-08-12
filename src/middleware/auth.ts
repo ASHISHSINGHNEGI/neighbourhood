@@ -1,5 +1,5 @@
 import Elysia from "elysia";
-import { supabaseAdmin } from "../lib/supabase";
+import { supabaseAdmin } from "../db/supabase";
 
 export const authMiddleware = new Elysia().derive(
   async ({ headers, error }) => {

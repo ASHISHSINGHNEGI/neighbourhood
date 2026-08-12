@@ -1,5 +1,5 @@
 import Elysia, { status, t } from "elysia";
-import { supabaseAdmin } from "../lib/supabase";
+import { supabaseAdmin } from "../db/supabase";
 
 export const authRoutes = new Elysia({ prefix: "/auth" })
 
@@ -152,14 +152,14 @@ export const authRoutes = new Elysia({ prefix: "/auth" })
   // ─── Sign Out ──────────────────────────────────────────────
   .post("/signout", async ({ headers, status }) => {
     try {
-      
-   
-    const auth = headers["authorization"];
-    const token = auth?.split(" ")[1];
 
-    if (!token) return status(401, { error: "No token provided" });
 
-    await supabaseAdmin.auth.admin.signOut(token);
+      const auth = headers["authorization"];
+      const token = auth?.split(" ")[1];
+
+      if (!token) return status(401, { error: "No token provided" });
+
+      await supabaseAdmin.auth.admin.signOut(token);
 
       return { statusCode: 200, data: { message: "Signed out successfully" } };
     } catch (err) {

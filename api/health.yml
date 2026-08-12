@@ -8,10 +8,6 @@ http:
   url: "{{baseUrl}}/health"
   auth: inherit
 
-runtime:
-  variables:
-    - name: baseUrl
-      value: http://localhost:3000
 
 settings:
   encodeUrl: true

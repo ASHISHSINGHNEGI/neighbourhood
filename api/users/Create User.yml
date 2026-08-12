@@ -1,0 +1,25 @@
+info:
+  name: Create User
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "ashishSinghNegi381@gmail.com",
+        "name": "ashish singhn negi",
+        "dob": "1998-03-21",
+        "phone_number": "8707274186",
+          "bio": "Hi all",
+          location: "Bengalore"}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
