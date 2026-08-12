@@ -12,10 +12,10 @@ http:
       {
         "email": "ashishSinghNegi381@gmail.com",
         "name": "ashish singhn negi",
-        "dob": "1998-03-21",
         "phone_number": "8707274186",
-          "bio": "Hi all",
-          location: "Bengalore"}
+        "bio": "Hi all",
+        "location": "Bengalore"
+      }
   auth: inherit
 
 settings:
