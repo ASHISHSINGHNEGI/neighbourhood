@@ -10,7 +10,7 @@ export class UserController {
         if (!req.user) {
           return res.status(401).json({ error: 'Unauthorized' });
         }
-        requestedId = req.user?.userId
+        requestedId = req.user.userId
       }
       const user = await userRepository.getUser(requestedId);
 
@@ -43,6 +43,16 @@ export class UserController {
     try {
       const { id } = req.params;
       const updates = req.body;
+      
+      if (updates.photo !== undefined) {
+        updates.photo_url = updates.photo;
+        delete updates.photo;
+      }
+      if (updates.photourl !== undefined) {
+        updates.photo_url = updates.photourl;
+        delete updates.photourl;
+      }
+      
       const updatedUser = await userRepository.updateUser(id, updates);
       return res.status(200).json(updatedUser);
     } catch (error: any) {

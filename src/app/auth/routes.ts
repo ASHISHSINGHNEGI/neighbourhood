@@ -74,3 +74,11 @@ authRoute.post("/login", async (req, res) => {
     res.status(500).json({ error: "Internal server error" });
   }
 });
+
+authRoute.post("/logout", (req, res) => {
+  res.clearCookie("auth_token", {
+    httpOnly: false,
+    secure: process.env.NODE_ENV === "production",
+  });
+  res.status(200).json({ message: "Logged out successfully" });
+});

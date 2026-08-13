@@ -10,9 +10,9 @@ http:
     type: json
     data: |-
       {
-        "email": "ashish@gmail.com",
+        "email": "ps@gmail.com",
         "password": "Ashish@1234",
-        "name":"ashish"
+        "name":"PS"
       }
 
 settings:

@@ -14,13 +14,6 @@ http:
         "password": "Ashish@1234"
       }
 
-script:
-  res: |-
-    const data = res.getBody();
-    if (data && data.token) {
-      bru.setEnvVar("token", data.token);
-    }
-
 settings:
   encodeUrl: true
   timeout: 0
