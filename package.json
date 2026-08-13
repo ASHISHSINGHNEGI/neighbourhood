@@ -12,6 +12,8 @@
     "prisma": "^7.9.1"
   },
   "scripts": {
+    "postinstall": "prisma generate",
+    "build": "prisma generate",
     "dev": "bun src/server.ts",
     "start": "bun src/server.ts"
   },
